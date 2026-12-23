@@ -1,9 +1,18 @@
 import { ArrowLeft, CheckCircle2, KeyRound, RefreshCw, UserPlus, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { FormEvent, MouseEvent, useCallback, useEffect, useRef, useState } from 'react';
-import { RegisterFieldErrors } from '../controllers/authController';
+import { useAuth } from '../controllers/authContext';
 import { OTP_RESEND_COOLDOWN_SECONDS } from '../controllers/otpController';
-import { AuthSession } from '../models/types';
+import { AuthSession, User } from '../models/types';
+
+export interface RegisterFieldErrors {
+  fullName?: string;
+  email?: string;
+  otp?: string;
+  phone?: string;
+  password?: string;
+  confirmPassword?: string;
+}
 
 interface AuthModalProps {
   isOpen: boolean;
@@ -11,11 +20,7 @@ interface AuthModalProps {
   resetVersion?: number;
   currentUser: AuthSession | null;
   onClose: () => void;
-  onLogin: (
-    email: string,
-    password: string
-  ) => Promise<{ ok: true; error: null } | { ok: false; error: string }>;
-  onGoogleLogin: () => Promise<{ ok: true; error: null } | { ok: false; error: string }>;
+  onAuthSuccess?: (user: User, message: string) => void;
   onSendRegisterOtp: (input: {
     email: string;
     fullName?: string;
@@ -96,8 +101,7 @@ export function AuthModal({
   resetVersion = 0,
   currentUser,
   onClose,
-  onLogin,
-  onGoogleLogin,
+  onAuthSuccess,
   onSendRegisterOtp,
   onCompleteRegister,
   onStartForgotPasswordOtp,
@@ -106,6 +110,7 @@ export function AuthModal({
   onClearPendingOtp,
   onUpdateProfile,
 }: AuthModalProps) {
+  const { login, loginWithGoogle } = useAuth();
   const [step, setStep] = useState<AuthStep>('login');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSendingOtp, setIsSendingOtp] = useState(false);
@@ -237,25 +242,28 @@ export function AuthModal({
   const handleGoogleClick = async () => {
     setIsSubmitting(true);
     setGeneralError(null);
-    const res = await onGoogleLogin();
+    const res = await loginWithGoogle();
     setIsSubmitting(false);
     if (!res.ok) {
       setGeneralError(res.error);
+      return;
     }
+    resetAllAuthFields();
+    onAuthSuccess?.(res.user, `Đăng nhập Google thành công! Chào mừng ${res.user.fullName}.`);
   };
 
   const handleLoginSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
     setGeneralError(null);
-    const res = await onLogin(loginEmail, loginPassword);
+    const res = await login(loginEmail, loginPassword);
     setIsSubmitting(false);
     if (!res.ok) {
       setGeneralError(res.error);
       return;
     }
-    setLoginEmail('');
-    setLoginPassword('');
+    resetAllAuthFields();
+    onAuthSuccess?.(res.user, `Xin chào ${res.user.fullName}!`);
   };
 
   const handleSendRegisterOtpClick = async (e: MouseEvent<HTMLButtonElement>) => {

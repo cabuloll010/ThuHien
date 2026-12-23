@@ -414,8 +414,10 @@ function AppContent() {
           resetVersion={controller.authResetVersion}
           currentUser={controller.currentUser}
           onClose={closeAuthDialog}
-          onLogin={controller.handleLogin}
-          onGoogleLogin={controller.handleGoogleLogin}
+          onAuthSuccess={(_user, message) => {
+            controller.setIsAuthModalOpen(false);
+            controller.notify(message, 'success');
+          }}
           onSendRegisterOtp={controller.handleSendRegisterOtp}
           onCompleteRegister={controller.handleCompleteRegister}
           onStartForgotPasswordOtp={controller.handleStartForgotPasswordOtp}

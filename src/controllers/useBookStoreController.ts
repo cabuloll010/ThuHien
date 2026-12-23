@@ -98,7 +98,7 @@ function extractReadableError(err: unknown, fallback: string): string {
 }
 
 export function useBookStoreController() {
-  const { user: firebaseProfile, authReady, logout: firebaseLogout, login, loginWithGoogle, register } = useAuth();
+  const { user: firebaseProfile, authReady, logout: firebaseLogout, register } = useAuth();
 
   const currentUser: AuthSession | null = useMemo(
     () => (firebaseProfile ? toAuthSessionFromUser(firebaseProfile) : null),
@@ -324,31 +324,7 @@ export function useBookStoreController() {
     [currentUser, notify]
   );
 
-  // Auth handlers delegated to AuthContext (Firebase Auth + Firestore users/{uid})
-  const handleLogin = useCallback(
-    async (email: string, password: string) => {
-      const res = await login(email, password);
-      if (!res.ok) {
-        return { ok: false as const, error: res.error };
-      }
-      setIsAuthModalOpen(false);
-      setAuthResetVersion((v) => v + 1);
-      notify(`Xin chào ${res.user.fullName}!`);
-      return { ok: true as const, error: null };
-    },
-    [login, notify]
-  );
-
-  const handleGoogleLogin = useCallback(async () => {
-    const res = await loginWithGoogle();
-    if (!res.ok) {
-      return { ok: false as const, error: res.error };
-    }
-    setIsAuthModalOpen(false);
-    setAuthResetVersion((v) => v + 1);
-    notify(`Đăng nhập Google thành công! Chào mừng ${res.user.fullName}.`);
-    return { ok: true as const, error: null };
-  }, [loginWithGoogle, notify]);
+  // Auth registration handler delegated to AuthContext (Firebase Auth + Firestore users/{uid})
 
   const handleSendRegisterOtp = useCallback(
     async (input: {
@@ -972,8 +948,6 @@ export function useBookStoreController() {
     refreshItems,
     refreshOrders,
 
-    handleLogin,
-    handleGoogleLogin,
     handleSendRegisterOtp,
     handleResendOtp,
     handleCompleteRegister,

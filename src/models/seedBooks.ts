@@ -1,4 +1,4 @@
-import { Book, Category, Order, Review, UserAccount } from './types';
+import { Book, Category, Order, Review } from './types';
 
 export const DEFAULT_BOOK_CATEGORIES: string[] = [
   'Văn học',
@@ -10,35 +10,6 @@ export const DEFAULT_BOOK_CATEGORIES: string[] = [
 export const CATEGORIES: Category[] = [
   { id: 'Tất cả', label: 'Tất cả' },
   ...DEFAULT_BOOK_CATEGORIES.map((name) => ({ id: name, label: name })),
-];
-
-// SHA-256 hex digest của mật khẩu Admin mặc định mới ("Admin@2026")
-export const ADMIN_DEFAULT_PASSWORD_SHA256 =
-  'a36aef5a11c4073fbe60314fc9df530a9d5f986533594d1f5190742ff9e0e408';
-
-// SHA-256 hex digest cũ dùng để nâng cấp tự động tài khoản admin nếu cache trình duyệt còn lưu bản cũ
-export const LEGACY_DEMO_SHA256 =
-  '8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92';
-
-export const SEED_USERS: UserAccount[] = [
-  {
-    id: 'user-admin-01',
-    fullName: 'Quản trị viên Thư Hiên',
-    email: 'admin@bookstore.vn',
-    passwordHash: ADMIN_DEFAULT_PASSWORD_SHA256,
-    role: 'admin',
-    phone: '0901234567',
-    provider: 'local',
-  },
-  {
-    id: 'user-reader-01',
-    fullName: 'Nguyễn Minh Anh',
-    email: 'docgia@bookstore.vn',
-    passwordHash: LEGACY_DEMO_SHA256,
-    role: 'user',
-    phone: '0912345678',
-    provider: 'local',
-  },
 ];
 
 export const SEED_REVIEWS: Review[] = [

@@ -84,9 +84,7 @@ function formatFirebaseAuthError(err: unknown, fallback: string): string {
       ? String((err as { message?: unknown }).message)
       : '';
 
-  if (code) {
-    console.error('[Firebase Auth Error]', { code, message, error: err });
-  }
+  console.error('[Firebase Auth Error]', { code: code || 'unknown', message, error: err });
 
   switch (code) {
     case 'auth/invalid-credential':
