@@ -1,0 +1,268 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Tài khoản người dùng và phân quyền của Nhà Sách Thư Hiên",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID trùng với Document ID",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Địa chỉ email tài khoản",
+          "minLength": 3,
+          "maxLength": 254,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
+        },
+        "fullName": {
+          "type": "string",
+          "description": "Họ và tên người dùng",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "description": "Vai trò phân quyền",
+          "enum": ["admin", "user", "customer"]
+        },
+        "status": {
+          "type": "string",
+          "description": "Trạng thái hoạt động của tài khoản",
+          "enum": ["active", "locked"]
+        },
+        "phone": {
+          "type": "string",
+          "description": "Số điện thoại Việt Nam (tùy chọn)",
+          "maxLength": 20
+        },
+        "avatarUrl": {
+          "type": "string",
+          "description": "Đường dẫn ảnh đại diện HTTPS (tùy chọn)",
+          "maxLength": 500
+        },
+        "provider": {
+          "type": "string",
+          "description": "Phương thức đăng nhập",
+          "enum": ["local", "google"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Thời điểm tạo tài khoản (serverTimestamp)"
+        }
+      },
+      "required": ["uid", "email", "fullName", "role", "status", "createdAt"]
+    },
+    "Item": {
+      "title": "Item",
+      "description": "Sản phẩm sách trong kho Thư Hiên",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Tựa sách",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "author": {
+          "type": "string",
+          "description": "Tác giả",
+          "minLength": 1,
+          "maxLength": 150
+        },
+        "category": {
+          "type": "string",
+          "description": "Thể loại sách",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "price": {
+          "type": "number",
+          "description": "Giá bán (VNĐ)"
+        },
+        "rating": {
+          "type": "number",
+          "description": "Điểm đánh giá trung bình (0-5)"
+        },
+        "reviewCount": {
+          "type": "number",
+          "description": "Số lượt đánh giá"
+        },
+        "publisher": {
+          "type": "string",
+          "description": "Nhà xuất bản",
+          "maxLength": 150
+        },
+        "publishYear": {
+          "type": "number",
+          "description": "Năm xuất bản"
+        },
+        "pages": {
+          "type": "number",
+          "description": "Số trang sách"
+        },
+        "coverImage": {
+          "type": "string",
+          "description": "Đường dẫn ảnh bìa hoặc mã preset editorial:*",
+          "maxLength": 2000
+        },
+        "description": {
+          "type": "string",
+          "description": "Mô tả nội dung sách",
+          "maxLength": 4000
+        },
+        "stock": {
+          "type": "number",
+          "description": "Số lượng tồn kho"
+        },
+        "isPublished": {
+          "type": "boolean",
+          "description": "Trạng thái hiển thị công khai trên cửa hàng"
+        },
+        "featured": {
+          "type": "boolean",
+          "description": "Hiển thị nổi bật tại banner trang chủ"
+        },
+        "samplePages": {
+          "type": "array",
+          "description": "Nội dung đọc thử (tối đa 10 trang)"
+        },
+        "updatedBy": {
+          "type": "string",
+          "description": "UID người cập nhật cuối",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Thời điểm tạo sách"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Thời điểm cập nhật cuối"
+        }
+      },
+      "required": ["title", "author", "category", "price", "stock", "isPublished"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Đơn đặt sách của khách hàng trên Thư Hiên",
+      "type": "object",
+      "properties": {
+        "customerId": {
+          "type": "string",
+          "description": "Firebase Auth UID của khách đặt hàng",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "customerName": {
+          "type": "string",
+          "description": "Họ và tên người nhận",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "customerEmail": {
+          "type": "string",
+          "description": "Email khách hàng",
+          "maxLength": 254
+        },
+        "customerPhone": {
+          "type": "string",
+          "description": "Số điện thoại giao hàng",
+          "maxLength": 25
+        },
+        "customerAddress": {
+          "type": "string",
+          "description": "Địa chỉ giao hàng",
+          "maxLength": 500
+        },
+        "customerNote": {
+          "type": "string",
+          "description": "Ghi chú giao hàng",
+          "maxLength": 500
+        },
+        "paymentMethod": {
+          "type": "string",
+          "description": "Phương thức thanh toán",
+          "enum": ["COD", "Chuyển khoản"]
+        },
+        "items": {
+          "type": "array",
+          "description": "Danh sách sách đặt mua (id, title, quantity, price), tối đa 50 mục"
+        },
+        "subtotal": {
+          "type": "number",
+          "description": "Tạm tính trước giảm giá và vận chuyển"
+        },
+        "discountAmount": {
+          "type": "number",
+          "description": "Số tiền giảm giá"
+        },
+        "shippingFee": {
+          "type": "number",
+          "description": "Phí vận chuyển"
+        },
+        "couponCode": {
+          "type": "string",
+          "description": "Mã giảm giá áp dụng (tùy chọn)",
+          "maxLength": 40
+        },
+        "totalAmount": {
+          "type": "number",
+          "description": "Tổng giá trị thanh toán của đơn hàng"
+        },
+        "status": {
+          "type": "string",
+          "description": "Trạng thái xử lý đơn hàng",
+          "enum": ["pending", "processing", "completed", "cancelled"]
+        },
+        "updatedBy": {
+          "type": "string",
+          "description": "UID người tạo hoặc cập nhật trạng thái gần nhất",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Thời điểm tạo đơn hàng (serverTimestamp)"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Thời điểm cập nhật gần nhất (serverTimestamp)"
+        }
+      },
+      "required": ["customerId", "customerName", "items", "totalAmount", "status", "updatedBy", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "User"
+      },
+      "description": "Hồ sơ người dùng, vai trò (admin | user | customer) và trạng thái (active | locked), được bảo vệ theo UID"
+    },
+    "/items/{itemId}": {
+      "schema": {
+        "$ref": "Item"
+      },
+      "description": "Kho sách Thư Hiên; công khai sách isPublished == true, nhân viên thêm/sửa, quản trị viên toàn quyền và xóa"
+    },
+    "/orders/{orderId}": {
+      "schema": {
+        "$ref": "Order"
+      },
+      "description": "Đơn hàng; khách xem và hủy đơn pending của chính mình, nhân viên xử lý trạng thái, quản trị viên toàn quyền"
+    }
+  }
+}

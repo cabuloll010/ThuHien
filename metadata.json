@@ -1,0 +1,6 @@
+{
+  "name": "Thư Hiên — Nhà Sách Trực Tuyến",
+  "description": "Không gian sách chọn lọc trực tuyến với danh mục Văn học, Kinh tế, Lập trình và Kỹ năng sống.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
