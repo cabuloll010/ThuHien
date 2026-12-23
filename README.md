@@ -1,20 +1,36 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Thư Hiên — Nhà Sách Trực Tuyến
 
-# Run and deploy your AI Studio app
+Ứng dụng web nhà sách trực tuyến xây dựng theo kiến trúc **MVC**, tích hợp **Firebase Authentication**, **Cloud Firestore** và phân quyền **RBAC** 3 vai trò (`admin`, `staff`, `customer`).
 
-This contains everything you need to run your app locally.
+- **Live Demo:** https://thuviensach-omega.vercel.app
+- **Repository:** https://github.com/cabuloll010/ThuHien
 
-View your app in AI Studio: https://ai.studio/apps/fde23912-e62b-4bd1-b9b5-542a12602e1e
+## Công nghệ sử dụng
 
-## Run Locally
+- **Frontend:** React 19, TypeScript, Tailwind CSS, Vite
+- **Backend / Database:** Firebase Authentication, Cloud Firestore
+- **Email / OTP:** EmailJS
+- **Triển khai:** GitHub CI/CD → Vercel
 
-**Prerequisites:**  Node.js
+## Tài khoản Demo
 
+| Vai trò | Email | Mật khẩu | Quyền hạn chính |
+| :--- | :--- | :--- | :--- |
+| **Quản trị viên (Admin)** | `admin@demo.com` | `Admin@123456` | Toàn quyền quản trị hệ thống, người dùng, kho sách, đơn hàng |
+| **Nhân viên (Staff)** | `staff@demo.com` | `Staff@123456` | Quản lý kho sách và xử lý đơn hàng |
+| **Khách hàng (Customer)** | `customer@demo.com` | `Customer@123456` | Xem sách, yêu thích, giỏ hàng, đặt hàng và theo dõi đơn |
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+> Lưu ý: Nếu trình duyệt bật tiện ích chặn quảng cáo (AdBlock / uBlock Origin / Brave Shields) và gặp lỗi `ERR_BLOCKED_BY_CLIENT`, hãy tạm tắt cho tên miền `thuviensach-omega.vercel.app` để kết nối Firestore realtime hoạt động bình thường.
+
+## Tính năng chính
+
+- Xác thực người dùng với Firebase Auth (Đăng nhập, Đăng ký, Quên mật khẩu bằng mã OTP)
+- Phân quyền truy cập theo vai trò (Protected Routes & Firestore Security Rules)
+- Cửa hàng sách, tìm kiếm/lọc theo thể loại, đọc thử, yêu thích, giỏ hàng & thanh toán
+- Trang quản trị tổng quan, quản lý người dùng, kho sách (có nút khởi tạo dữ liệu mẫu lên Firestore) và đơn hàng
+
+## Chạy ở máy local
+
+```bash
+npm install
+npm run dev
